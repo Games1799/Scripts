@@ -2,25 +2,36 @@
 -- https://t.me/Games1799
 -- https://t.me/Roblox_free_ugc_2026
 
-local cloneref = cloneref or clone_ref or clonereference or clone_reference or (cache and cache.cloneref) or function(a) -- Fake cloneref 
-   return a
+if cloneref and type(cloneref) == "function" then
+   local sus, res = pcall(function()
+      local Players = cloneref(game:GetService("Players"))
+      if typeof(Players) == "Instance" and typeof(Players.LocalPlayer) == "Instance" then
+         return true
+      else
+         return false
+      end
+   end)
+   if not sus or not res then
+      cloneref = nil 
+   end
+end
+local cloneref = cloneref or clone_ref or clonereference or clone_reference or (cache and cache.cloneref) or function(Object)
+   return Object
 end
 
-local setclipboard = setclipboard or toclipboard or setrbxclipboard or set_clipboard or to_clipboard or set_rbx_clipboard or (Clipboard and Clipboard.set) or writeclipboard or write_clipboard or nil
-local players = cloneref(game:GetService("Players"))
-local CoreGui = cloneref(game:GetService("CoreGui"))
-local StarterGui = cloneref(game:GetService("StarterGui"))
-local RunService = cloneref(game:GetService("RunService"))
+local setclipboard = setclipboard or toclipboard or setrbxclipboard or set_clipboard or to_clipboard or set_rbx_clipboard or (Clipboard and Clipboard.set) or writeclipboard or write_clipboard
 local MarketplaceService = cloneref(game:GetService("MarketplaceService"))
-local player = players.LocalPlayer
+local RunService = cloneref(game:GetService("RunService"))
+local StarterGui = cloneref(game:GetService("StarterGui"))
+local CoreGui = cloneref(game:GetService("CoreGui"))
+local Players = cloneref(game:GetService("Players"))
+local Player = cloneref(Players.LocalPlayer)
 
-pcall(function()
-   if type(getgenv) ~= "function" then
-      function getgenv()
-         return _G
-      end
+if type(getgenv) ~= "function" then
+   getgenv = function(): nil
+      return _G
    end
-end)
+end
 
 getgenv().SignalDelay = 0
 getgenv().TP7 = false
@@ -32,34 +43,33 @@ local hi = false
 local hi1 = false
 local Id, productInfo
 
-local mouse = player:GetMouse()
+local mouse = Player:GetMouse()
 mouse.Button1Down:Connect(function()
    if not getgenv().TP7 then return end
-   if not player then return end
-   if not player.Character then return end
+   if not Player then return end
+   if not Player.Character then return end
    if not mouse.Target then return end
-   player.Character:PivotTo(CFrame.new(mouse.Hit.Position + Vector3.new(0, 3, 0)))
+   Player.Character:PivotTo(CFrame.new(mouse.Hit.Position + Vector3.new(0, 3, 0)))
 end)
 
 local HidePlayers = {}
-
 spawn(function()
-while task.wait(0.1) do
-for _, v in pairs(game.Players:GetPlayers()) do
-if v ~= player and v.Character then
-if getgenv().HideAll then
-if not HidePlayers[v] then
-HidePlayers[v] = v.Character.Parent
-end
-v.Character.Parent = nil
-else
-if HidePlayers[v] and v.Character.Parent == nil then
-v.Character.Parent = HidePlayers[v]
-end
-end
-end
-end
-end
+   while task.wait(0.1) do
+      for _, v in pairs(game.Players:GetPlayers()) do
+         if v ~= Player and v.Character then
+            if getgenv().HideAll then
+               if not HidePlayers[v] then
+                  HidePlayers[v] = v.Character.Parent
+               end
+               v.Character.Parent = nil
+            else
+               if HidePlayers[v] and v.Character.Parent == nil then
+                  v.Character.Parent = HidePlayers[v]
+               end
+            end
+         end
+      end
+   end
 end)
 
 local Library = nil
@@ -75,7 +85,7 @@ if not Library then
    end)
 end
 
-local Window = Library:NewWindow("Just script v2.3 🍁")
+local Window = Library:NewWindow("Just script v2.4 ❄️")
 
 local Section = Window:NewSection("Полезные скрипты")
 
@@ -85,6 +95,10 @@ end)
 
 Section:CreateButton("Декс", function()
    loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))()
+end)
+
+Section:CreateButton("Декс++", function()
+   loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
 end)
 
 Section:CreateButton("Вуверн", function()
@@ -125,7 +139,7 @@ Section:CreateButton("Ремоут браузер v3 (бета)", function()
 end)
 
 Section:CreateButton("???", function()
-   return nil
+   return
 end)
 
 local Section = Window:NewSection("Перемещение")
@@ -139,116 +153,88 @@ Section:CreateToggle("Телепорт мышкой", function(state)
 end)
 
 Section:CreateButton("Скопировать координаты", function()
-local pos
-local char = player.Character
-local hum = char and player.Character:FindFirstChild("HumanoidRootPart")
-if hum then
-pos = hum.position
-local copy  = string.format("%f, %f, %f", pos.X, pos.Y, pos.Z)
-setclipboard(tostring(copy))
-else
-local camera = workspace.Camera
-if not camera then return end
-pos = camera.Focus.Position
-local copy  = string.format("%f, %f, %f", pos.X, pos.Y - 1.5, pos.Z)
-setclipboard(tostring(copy))
-end
+   local pos
+   local char = Player.Character
+   local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
+   if hum then
+      pos = hum.position
+      local copy  = string.format("%f, %f, %f", pos.X, pos.Y, pos.Z)
+      setclipboard(tostring(copy))
+   else
+      local camera = workspace.Camera
+      if not camera then return end
+      pos = camera.Focus.Position
+      local copy  = string.format("%f, %f, %f", pos.X, pos.Y - 1.5, pos.Z)
+      setclipboard(tostring(copy))
+   end
 end)
 
 Section:CreateButton("Скопировать Teleport", function()
-local pos
-local char = player.Character
-local hum = char and player.Character:FindFirstChild("HumanoidRootPart")
-if char and hum then
-pos = hum.position
-local copy = string.format("game.Players.LocalPlayer.Character:PivotTo(CFrame.new(Vector3.new(%f, %f, %f)))", pos.X, pos.Y, pos.Z)
-setclipboard(tostring(copy))
-else
-local camera = workspace.Camera
-if not camera then return end
-pos = camera.Focus.Position
-local copy = string.format("game.Players.LocalPlayer.Character:PivotTo(CFrame.new(Vector3.new(%f, %f, %f)))", pos.X, pos.Y - 1.5, pos.Z)
-setclipboard(tostring(copy))
-end
+   local pos
+   local char = Player.Character
+   local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
+   if char and hum then
+      pos = hum.position
+      local copy = string.format("game.Players.LocalPlayer.Character:PivotTo(CFrame.new(Vector3.new(%f, %f, %f)))", pos.X, pos.Y, pos.Z)
+      setclipboard(tostring(copy))
+   else
+      local camera = workspace.Camera
+      if not camera then return end
+      pos = camera.Focus.Position
+      local copy = string.format("game.Players.LocalPlayer.Character:PivotTo(CFrame.new(Vector3.new(%f, %f, %f)))", pos.X, pos.Y - 1.5, pos.Z)
+      setclipboard(tostring(copy))
+   end
 end)
 
 Section:CreateButton("Скопировать TweenService", function()
-local pos
-local char = player.Character
-local hum = char and player.Character:FindFirstChild("HumanoidRootPart")
-if char and hum then
-pos = hum.position
-local copy = string.format([[local tweenInfo = TweenInfo.new(2)
-local goal = {CFrame = CFrame.new(%f, %f, %f)}
-local tween = game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart, tweenInfo, goal)
-tween:Play()]], pos.X, pos.Y, pos.Z)
-setclipboard(tostring(copy))
-else
-local camera = workspace.Camera
-if not camera then return end
-pos = camera.Focus.Position
-local copy = string.format([[local tweenInfo = TweenInfo.new(2)
-local goal = {CFrame = CFrame.new(%f, %f, %f)}
-local tween = game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart, tweenInfo, goal)
-tween:Play()]], pos.X, pos.Y - 1.5, pos.Z)
-setclipboard(tostring(copy))
-end
+   local pos
+   local char = Player.Character
+   local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
+   if char and hum then
+      pos = hum.position
+      local copy = string.format('local tweenInfo = TweenInfo.new(2)\nlocal goal = {CFrame = CFrame.new(%f, %f, %f)}\nlocal tween = game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart, tweenInfo, goal)\ntween:Play()', pos.X, pos.Y, pos.Z)
+      setclipboard(tostring(copy))
+   else
+      local camera = workspace.Camera
+      if not camera then return end
+      pos = camera.Focus.Position
+      local copy = string.format('local tweenInfo = TweenInfo.new(2)\nlocal goal = {CFrame = CFrame.new(%f, %f, %f)}\nlocal tween = game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart, tweenInfo, goal)\ntween:Play()', pos.X, pos.Y - 1.5, pos.Z)
+      setclipboard(tostring(copy))
+   end
 end)
 
 Section:CreateButton("Скопировать MoveTo", function()
-local pos
-local char = player.Character
-local hum = char and player.Character:FindFirstChild("HumanoidRootPart")
-if char and hum then
-pos = hum.position
-local copy = string.format([[local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
-local position = "%f, %f, %f"
-local humanoid = game.Players.LocalPlayer.Character.Humanoid
-humanoid.WalkSpeed = 16
-humanoid.JumpPower = 19
-humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
-humanoid:MoveTo(position)]], pos.X, pos.Y, pos.Z)
-setclipboard(tostring(copy))
-else
-local camera = workspace.Camera
-if not camera then return end
-pos = camera.Focus.Position
-local copy = string.format([[local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
-local position = "%f, %f, %f"
-local humanoid = game.Players.LocalPlayer.Character.Humanoid
-humanoid.WalkSpeed = 16
-humanoid.JumpPower = 19
-humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
-humanoid:MoveTo(position)]], pos.X, pos.Y - 1.5, pos.Z)
-setclipboard(tostring(copy))
-end
+   local pos
+   local char = Player.Character
+   local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
+   if char and hum then
+      pos = hum.position
+      local copy = string.format('local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nlocal position = "%f, %f, %f"\nlocal humanoid = game.Players.LocalPlayer.Character.Humanoid\nhumanoid.WalkSpeed = 16\nhumanoid.JumpPower = 19\nhumanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)\nhumanoid:MoveTo(position)', pos.X, pos.Y, pos.Z)
+      setclipboard(tostring(copy))
+   else
+      local camera = workspace.Camera
+      if not camera then return end
+      pos = camera.Focus.Position
+      local copy = string.format('local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nlocal position = "%f, %f, %f"\nlocal humanoid = game.Players.LocalPlayer.Character.Humanoid\nhumanoid.WalkSpeed = 16\nhumanoid.JumpPower = 19\nhumanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)\nhumanoid:MoveTo(position)', pos.X, pos.Y - 1.5, pos.Z)
+      setclipboard(tostring(copy))
+   end
 end)
 
 Section:CreateButton("Скопировать Lerp", function()
-local pos
-local char = player.Character
-local hum = char and player.Character:FindFirstChild("HumanoidRootPart")
-if char and hum then
-pos = hum.position
-local copy  = string.format([[local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
-local goal = CFrame.new(%f, %f, %f)
-for i = 0, 1, 0.05 do
-hrp.CFrame = hrp.CFrame:Lerp(goal, i)
-task.wait()
-end]], pos.X, pos.Y, pos.Z)
-setclipboard(tostring(copy))
-else
-local camera = workspace.Camera
-if not camera then return end
-pos = camera.Focus.Position
-local copy  = string.format([[local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
-local goal = CFrame.new(%f, %f, %f)
-for i = 0, 1, 0.05 do
-hrp.CFrame = hrp.CFrame:Lerp(goal, i)
-task.wait()
-end]], pos.X, pos.Y - 1.5, pos.Z)
-setclipboard(tostring(copy))
-end
+   local pos
+   local char = Player.Character
+   local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
+   if char and hum then
+      pos = hum.position
+      local copy  = string.format("local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nlocal goal = CFrame.new(%f, %f, %f)\nfor i = 0, 1, 0.05 do\n   hrp.CFrame = hrp.CFrame:Lerp(goal, i)\n   task.wait()\nend", pos.X, pos.Y, pos.Z)
+      setclipboard(tostring(copy))
+   else
+      local camera = workspace.Camera
+      if not camera then return end
+      pos = camera.Focus.Position
+      local copy  = string.format("local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nlocal goal = CFrame.new(%f, %f, %f)\nfor i = 0, 1, 0.05 do\n   hrp.CFrame = hrp.CFrame:Lerp(goal, i)\n   task.wait()\nend", pos.X, pos.Y - 1.5, pos.Z)
+      setclipboard(tostring(copy))
+   end
 end)
 
 local Section = Window:NewSection("Инструменты")
@@ -286,48 +272,43 @@ Section:CreateButton("FireAllClickDetectors", function()
 end)
 
 Section:CreateButton("KillAura", function()
-local range = 9999999999999
-local connection = game:GetService("RunService").RenderStepped:Connect(function()
-local players1 = game.Players:GetPlayers()
-for i = 2, #players1 do
-local target = players1[i].Character
-if target
-and target:FindFirstChild("Humanoid")
-and target.Humanoid.Health > 0
-and target:FindFirstChild("HumanoidRootPart")
-and player:DistanceFromCharacter(target.HumanoidRootPart.Position) <= range
-then
-local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
-if tool and tool:FindFirstChild("Handle") then
-tool:Activate()
-for _, part in ipairs(target:GetChildren()) do
-if part:IsA("BasePart") then
-firetouchinterest(tool.Handle, part, 0)
-firetouchinterest(tool.Handle, part, 1)
-end
-end
-end
-end
-end
-end)
+   local range = 9999999999999
+   local connection = game:GetService("RunService").RenderStepped:Connect(function()
+      local Players1 = game.Players:GetPlayers()
+      for i = 2, #Players1 do
+         local target = Players1[i].Character
+         if target and target:FindFirstChild("Humanoid") and target.Humanoid.Health > 0 and target:FindFirstChild("HumanoidRootPart") and Player:DistanceFromCharacter(target.HumanoidRootPart.Position) <= range then
+            local tool = Player.Character and Player.Character:FindFirstChildOfClass("Tool")
+            if tool and tool:FindFirstChild("Handle") then
+               tool:Activate()
+               for _, part in ipairs(target:GetChildren()) do
+                  if part:IsA("BasePart") then
+                     firetouchinterest(tool.Handle, part, 0)
+                     firetouchinterest(tool.Handle, part, 1)
+                  end
+               end
+            end
+         end
+      end
+   end)
 end)
 
 Section:CreateButton("FireAllTouchinterest", function()
-local hum = game.Players.LocalPlayer.Character.HumanoidRootPart
-if not hum then return end
-if hum then
-for _, obj in ipairs(workspace:GetDescendants()) do
-if obj:IsA("TouchTransmitter") then
-local part = obj.Parent
-if part then
-firetouchinterest(part, hum, 1)
-task.wait()
-firetouchinterest(part, hum, 0)
-part.CFrame = hum.CFrame
-end
-end
-end
-end
+   local hum = game.Players.LocalPlayer.Character.HumanoidRootPart
+   if not hum then return end
+   if hum then
+      for _, obj in ipairs(workspace:GetDescendants()) do
+         if obj:IsA("TouchTransmitter") then
+            local part = obj.Parent
+            if part then
+               firetouchinterest(part, hum, 1)
+               task.wait()
+               firetouchinterest(part, hum, 0)
+               part.CFrame = hum.CFrame
+            end
+         end
+      end
+   end
 end)
 
 local Section = Window:NewSection("Угс лимитки")
@@ -335,7 +316,6 @@ getgenv().Wevorn_AutoClickPurchase_Just = false
 getgenv().Wevorn_AutoClickCloseError_Just = false
 
 Section:CreateToggle("Авто кликер покупки", function(state)
-   local VirtualInputManager = cloneref(game:GetService("VirtualInputManager"))
    local CoreGui = cloneref(game:GetService("CoreGui"))
    local GuiService = cloneref(game:GetService("GuiService"))
    getgenv().Wevorn_AutoClickPurchase_Just = state
@@ -344,8 +324,10 @@ Section:CreateToggle("Авто кликер покупки", function(state)
          pcall(function()
             for _, v in ipairs(CoreGui.FoundationOverlay:GetDescendants()) do
                if string.find(v.Name, "Buy") and v.Parent.Name == "1" then
+                  local VirtualInputManager = cloneref(Instance.new("VirtualInputManager"))
                   VirtualInputManager:SendMouseButtonEvent(v.AbsolutePosition.X + v.AbsoluteSize.X * (0.5 - v.AnchorPoint.X), v.AbsolutePosition.Y + v.AbsoluteSize.Y * (0.5 - v.AnchorPoint.Y) + GuiService:GetGuiInset().Y, 0, true, game, 1)
                   VirtualInputManager:SendMouseButtonEvent(v.AbsolutePosition.X + v.AbsoluteSize.X * (0.5 - v.AnchorPoint.X), v.AbsolutePosition.Y + v.AbsoluteSize.Y * (0.5 - v.AnchorPoint.Y) + GuiService:GetGuiInset().Y, 0, false, game, 1)
+                  VirtualInputManager:Destroy()
                end
             end 
          end)
@@ -354,7 +336,6 @@ Section:CreateToggle("Авто кликер покупки", function(state)
 end)
 
 Section:CreateToggle("Авто закрыть ошибку", function(state)
-   local VirtualInputManager = cloneref(game:GetService("VirtualInputManager"))
    local CoreGui = cloneref(game:GetService("CoreGui"))
    local GuiService = cloneref(game:GetService("GuiService"))
    getgenv().Wevorn_AutoClickCloseError_Just = state
@@ -363,8 +344,10 @@ Section:CreateToggle("Авто закрыть ошибку", function(state)
          pcall(function()
             for _, v in ipairs(CoreGui.FoundationOverlay:GetDescendants()) do
                if v.Name == "1" and not v.FindFirstChild(v, "BuyButton") then
+                  local VirtualInputManager = cloneref(Instance.new("VirtualInputManager"))
                   VirtualInputManager:SendMouseButtonEvent(v.AbsolutePosition.X + v.AbsoluteSize.X * (0.5 - v.AnchorPoint.X), v.AbsolutePosition.Y + v.AbsoluteSize.Y * (0.5 - v.AnchorPoint.Y) + GuiService:GetGuiInset().Y, 0, true, game, 1)
                   VirtualInputManager:SendMouseButtonEvent(v.AbsolutePosition.X + v.AbsoluteSize.X * (0.5 - v.AnchorPoint.X), v.AbsolutePosition.Y + v.AbsoluteSize.Y * (0.5 - v.AnchorPoint.Y) + GuiService:GetGuiInset().Y, 0, false, game, 1)
+                  VirtualInputManager:Destroy()
                end
             end 
          end)
@@ -372,81 +355,105 @@ Section:CreateToggle("Авто закрыть ошибку", function(state)
    end
 end)
 
+Section:CreateButton("Проверить сигналы", function()
+   if type(getconnections) == "function" then
+      local Conn_Prompt = getconnections(MarketplaceService.PromptPurchaseFinished)
+      local Conn_GamePass = getconnections(MarketplaceService.PromptGamePassPurchaseFinished)
+      local Conn_Product = getconnections(MarketplaceService.PromptProductPurchaseFinished)
+      local Conn_Bundle = getconnections(MarketplaceService.PromptBundlePurchaseFinished)
+      local Conn_Bulk = getconnections(MarketplaceService.PromptBulkPurchaseFinished)
+      pcall(function()
+         StarterGui:SetCore("SendNotification", {
+            Title = "Success",
+            Text = "Prompt: " .. #Conn_Prompt .. " | GamePass: " .. #Conn_GamePass .. " | Product: " .. #Conn_Product .. "\nBundle: " .. #Conn_Bundle .. " | Bulk: " .. #Conn_Bulk,
+            Duration = 5
+         })
+      end)
+   else
+      pcall(function()
+         StarterGui:SetCore("SendNotification", {
+            Title = "Error",
+            Text = "Your executor doesn't support getconnections",
+            Duration = 5
+         })
+      end)
+   end
+end)
+
 local Section = Window:NewSection("Сигналы покупки")
 
 Section:CreateToggle("Сигнал true", function(state7)
-getgenv().SignalTrue7 = state7
+   getgenv().SignalTrue7 = state7
 end)
 
 getgenv().hi2 = {toggle = false}
-
 Section:CreateToggle("Спам сигналами", function(state)
-hi2.toggle = state
-task.spawn(function()
-while hi2.toggle do
-task.wait(getgenv().SignalDelay)
-if Id then
-pcall(function()
-local signal = getgenv().SignalTrue7
-local productInfo = cache[Id]
-if productInfo then
-if productInfo.type == "GamePass" then
-MarketplaceService:SignalPromptGamePassPurchaseFinished(player, Id, signal)
-elseif productInfo.type == "Product" then
-MarketplaceService:SignalPromptProductPurchaseFinished(player.UserId, Id, signal)
-elseif productInfo.type == "Bundle" then
-MarketplaceService:SignalPromptBundlePurchaseFinished(player, Id, signal)
-elseif productInfo.type == "Asset" then
-MarketplaceService:SignalPromptPurchaseFinished(player, Id, signal)
-end
-end
-end)
-end
-end
-end)
+   hi2.toggle = state
+   task.spawn(function()
+      while hi2.toggle do
+         task.wait(getgenv().SignalDelay)
+         if Id then
+            pcall(function()
+               local signal = getgenv().SignalTrue7
+               local productInfo = cache[Id]
+               if productInfo then
+                  if productInfo.type == "GamePass" then
+                     MarketplaceService:SignalPromptGamePassPurchaseFinished(Player, Id, signal)
+                  elseif productInfo.type == "Product" then
+                     MarketplaceService:SignalPromptProductPurchaseFinished(Player.UserId, Id, signal)
+                  elseif productInfo.type == "Bundle" then
+                     MarketplaceService:SignalPromptBundlePurchaseFinished(Player, Id, signal)
+                   elseif productInfo.type == "Asset" then
+                      MarketplaceService:SignalPromptPurchaseFinished(Player, Id, signal)
+                   end
+                end
+             end)
+          end
+       end
+   end)
 end)
 
 Section:CreateTextbox("Введите id", function(id)
-Id = (id)
-if not Id then return end
-local productInfo = cache[Id]
-if not productInfo then
-local successPass, passInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.GamePass)
-if successPass then
-productInfo = {type = "GamePass", info = passInfo}
-else
-local successDev, devInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Product)
-if successDev then
-productInfo = {type = "Product", info = devInfo}
-else
-local successBundle, bundleInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Bundle)
-if successBundle then
-productInfo = {type = "Bundle", info = bundleInfo}
-else
-local successUGC, ugcInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Asset)
-if successUGC then
-productInfo = {type = "Asset", info = ugcInfo}
-end
-end
-end
-end
-if productInfo then
-cache[Id] = productInfo
-else
-StarterGui:SetCore("SendNotification", {
-Title = "Ошибка!",
-Text = "Ошибка, этот id не существует!",
-Button1 = "Ок",
-Duration = 5,
-})
-return
-end
-_G.productInfo = productInfo
-end
+   Id = (id)
+   if not Id then return end
+   local productInfo = cache[Id]
+   if not productInfo then
+      local successPass, passInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.GamePass)
+      if successPass then
+         productInfo = {type = "GamePass", info = passInfo}
+      else
+         local successDev, devInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Product)
+         if successDev then
+            productInfo = {type = "Product", info = devInfo}
+         else
+            local successBundle, bundleInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Bundle)
+            if successBundle then
+               productInfo = {type = "Bundle", info = bundleInfo}
+            else
+               local successUGC, ugcInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Asset)
+               if successUGC then
+                  productInfo = {type = "Asset", info = ugcInfo}
+               end
+            end
+         end
+      end
+      if productInfo then
+          cache[Id] = productInfo
+      else
+         StarterGui:SetCore("SendNotification", {
+            Title = "Ошибка!",
+            Text = "Ошибка, этот id не существует!",
+            Button1 = "Ок",
+            Duration = 5,
+          })
+          return
+       end
+       getgenv().productInfo = productInfo
+   end
 end)
 
 Section:CreateTextbox("Интервал сигналов", function(time)
-getgenv().SignalDelay = tonumber((time)) or 0
+   getgenv().SignalDelay = tonumber((time)) or 0
 end)
 
 Section:CreateButton("Использовать сигнал", function()
@@ -454,36 +461,19 @@ Section:CreateButton("Использовать сигнал", function()
         local signal = getgenv().SignalTrue7
         local idUsed = tonumber(Id)
         if not idUsed then return end
-        local info = cache[idUsed] or _G.productInfo
+        local info = cache[idUsed] or getgenv().productInfo
         if not info or not info.type then return end
         if info.type == "GamePass" then
-            MarketplaceService:SignalPromptGamePassPurchaseFinished(player, idUsed, signal)
+            MarketplaceService:SignalPromptGamePassPurchaseFinished(Player, idUsed, signal)
         elseif info.type == "Product" then
-            MarketplaceService:SignalPromptProductPurchaseFinished(player.UserId, idUsed, signal)
+            MarketplaceService:SignalPromptProductPurchaseFinished(Player.UserId, idUsed, signal)
         elseif info.type == "Bundle" then
-            MarketplaceService:SignalPromptBundlePurchaseFinished(player, idUsed, signal)
+            MarketplaceService:SignalPromptBundlePurchaseFinished(Player, idUsed, signal)
         elseif info.type == "Asset" then
-            MarketplaceService:SignalPromptPurchaseFinished(player, idUsed, signal)
+            MarketplaceService:SignalPromptPurchaseFinished(Player, idUsed, signal)
         end
     end)
 end)
-
-if Wizard then
-   local Window = Library:NewWindow("Создатель скрипта")
-   local Section = Window:NewSection("Телеграм")
-
-   Section:CreateButton("Телеграм канал", function()local copy  = "https://t.me/roblox_free_ugc_2026"
-      setclipboard(tostring(copy))
-   end)
-
-   Section:CreateButton("Юзер в тг", function()local copy  = "https://t.me/Games1799"
-      setclipboard(tostring(copy))
-   end)
-
-   Section:CreateButton("Скрыть это окно", function()
-      game:GetService("CoreGui").WizardLibrary.Container["\208\161\208\190\208\183\208\180\208\176\209\130\208\181\208\187\209\140\209\129\208\186\209\128\208\184\208\191\209\130\208\176Window"]:Destroy()
-   end)
-end
 
 for _, v in pairs(game:GetDescendants()) do
    if v.Name == "__FUNCTION" then
