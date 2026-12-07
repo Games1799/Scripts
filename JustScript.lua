@@ -1,5 +1,7 @@
 -- By @Games1799 or @Roblox_free_ugc_2025 in Telegram
 -- https://t.me/Games1799
+-- By @Games1799 or @Roblox_free_ugc_2025 in Telegram
+-- https://t.me/Games1799
 -- https://t.me/Roblox_free_ugc_2026
 
 if cloneref and type(cloneref) == "function" then
@@ -20,6 +22,7 @@ local cloneref = cloneref or clone_ref or clonereference or clone_reference or (
 end
 
 local setclipboard = setclipboard or toclipboard or setrbxclipboard or set_clipboard or to_clipboard or set_rbx_clipboard or (Clipboard and Clipboard.set) or writeclipboard or write_clipboard
+local ProximityPromptService = cloneref(game:GetService("ProximityPromptService"))
 local MarketplaceService = cloneref(game:GetService("MarketplaceService"))
 local RunService = cloneref(game:GetService("RunService"))
 local StarterGui = cloneref(game:GetService("StarterGui"))
@@ -33,19 +36,20 @@ if type(getgenv) ~= "function" then
    end
 end
 
-getgenv().SignalDelay = 0
-getgenv().TP7 = false
-getgenv().HideAll = false
-getgenv().SignalTrue7 = false
+getgenv().Wevorn_Just_PP_Connect = nil
+getgenv().Wevorn_Hide_Players = false
+getgenv().Wevorn_Signal_Delay = 0
+getgenv().Wevorn_Mouse_TP = false
+getgenv().Wevorn_SignalTrue = false
 
-local cache = {}
+local Cache = {}
 local hi = false
 local hi1 = false
-local Id, productInfo
+local Id, ProductInfo
 
 local mouse = Player:GetMouse()
 mouse.Button1Down:Connect(function()
-   if not getgenv().TP7 then return end
+   if not getgenv().Wevorn_Mouse_TP then return end
    if not Player then return end
    if not Player.Character then return end
    if not mouse.Target then return end
@@ -56,8 +60,8 @@ local HidePlayers = {}
 spawn(function()
    while task.wait(0.1) do
       for _, v in pairs(game.Players:GetPlayers()) do
-         if v ~= Player and v.Character then
-            if getgenv().HideAll then
+         if v ~= Player and v.UserId ~= Player.UserId and v.Character then
+            if getgenv().Wevorn_Hide_Players then
                if not HidePlayers[v] then
                   HidePlayers[v] = v.Character.Parent
                end
@@ -85,39 +89,78 @@ if not Library then
    end)
 end
 
-local Window = Library:NewWindow("Just script v2.4 ❄️")
-
+local Window = Library:NewWindow("Just script v2.5 ❄️")
 local Section = Window:NewSection("Полезные скрипты")
 
+local CopyJustScripts = false
+Section:CreateToggle("Копировать скрипт", function(state)
+   if state then
+      CopyJustScripts = true
+   else
+      CopyJustScripts = false
+   end
+end)
+
 Section:CreateButton("Инфернум", function()
-   loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+   if CopyJustScripts then
+      setclipboard("loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()")
+   else
+      loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+   end
 end)
 
 Section:CreateButton("Декс", function()
-   loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))()
+   if CopyJustScripts then
+      setclipboard('loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))()')
+   else
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))()
+   end
 end)
 
 Section:CreateButton("Декс++", function()
-   loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
+   if CopyJustScripts then
+      setclipboard('loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()')
+   else
+      loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
+   end
 end)
 
 Section:CreateButton("Вуверн", function()
-   loadstring(Game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/Wevorn.lua"))()
+   if CopyJustScripts then
+      setclipboard('loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/Wevorn.lua"))()')
+   else
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/Wevorn.lua"))()
+   end
 end)
 
 Section:CreateButton("Ремот спай", function()
-   loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/SimpleSpyV3/main.lua"))()
+   if CopyJustScripts then
+      setclipboard('loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/SimpleSpyV3/main.lua"))()')
+   else
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/SimpleSpyV3/main.lua"))()
+   end
 end)
 
 Section:CreateButton("Ремоут браузер", function()
-   loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/RemoteBrowser"))()
+   if CopyJustScripts then
+      setclipboard('loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/RemoteBrowser"))()')
+   else
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/RemoteBrowser"))()
+   end
 end)
 
 Section:CreateButton("Dev Products Purchaser", function()
-   loadstring(game:HttpGet("https://raw.githubusercontent.com/ckw69/Wyborn/refs/heads/main/Dev%20Product%20Purchase"))()
+   if CopyJustScripts then
+      setclipboard('loadstring(game:HttpGet("https://raw.githubusercontent.com/ckw69/Wyborn/refs/heads/main/Dev%20Product%20Purchase"))()')
+   else
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/ckw69/Wyborn/refs/heads/main/Dev%20Product%20Purchase"))()
+   end
 end)
 
 Section:CreateButton("Адонис байпас", function()
+   if CopyJustScripts then
+      setclipboard("loadstring(game:HttpGet('https://raw.githubusercontent.com/Pixeluted/adoniscries/main/Source.lua'))()")
+   end
    for i, v in pairs(game:GetDescendants()) do
       if v.Name == "__FUNCTION" then
          loadstring(game:HttpGet('https://raw.githubusercontent.com/Pixeluted/adoniscries/main/Source.lua'))()
@@ -135,7 +178,11 @@ Section:CreateButton("Адонис байпас", function()
 end)
 
 Section:CreateButton("Ремоут браузер v3 (бета)", function()
-   loadstring(Game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/RemoteBrowserV3_Beta"))()
+   if CopyJustScripts then
+      setclipboard('loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/RemoteBrowserV3_Beta"))()')
+   else
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/RemoteBrowserV3_Beta"))()
+   end
 end)
 
 Section:CreateButton("???", function()
@@ -146,9 +193,9 @@ local Section = Window:NewSection("Перемещение")
 
 Section:CreateToggle("Телепорт мышкой", function(state)
    if state then
-      getgenv().TP7 = true
+      getgenv().Wevorn_Mouse_TP = true
    else
-      getgenv().TP7 = false
+      getgenv().Wevorn_Mouse_TP = false
    end
 end)
 
@@ -174,7 +221,7 @@ Section:CreateButton("Скопировать Teleport", function()
    local char = Player.Character
    local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
    if char and hum then
-      pos = hum.position
+      pos = hum.Position
       local copy = string.format("game.Players.LocalPlayer.Character:PivotTo(CFrame.new(Vector3.new(%f, %f, %f)))", pos.X, pos.Y, pos.Z)
       setclipboard(tostring(copy))
    else
@@ -191,7 +238,7 @@ Section:CreateButton("Скопировать TweenService", function()
    local char = Player.Character
    local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
    if char and hum then
-      pos = hum.position
+      pos = hum.Position
       local copy = string.format('local tweenInfo = TweenInfo.new(2)\nlocal goal = {CFrame = CFrame.new(%f, %f, %f)}\nlocal tween = game:GetService("TweenService"):Create(game.Players.LocalPlayer.Character.HumanoidRootPart, tweenInfo, goal)\ntween:Play()', pos.X, pos.Y, pos.Z)
       setclipboard(tostring(copy))
    else
@@ -208,7 +255,7 @@ Section:CreateButton("Скопировать MoveTo", function()
    local char = Player.Character
    local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
    if char and hum then
-      pos = hum.position
+      pos = hum.Position
       local copy = string.format('local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nlocal position = "%f, %f, %f"\nlocal humanoid = game.Players.LocalPlayer.Character.Humanoid\nhumanoid.WalkSpeed = 16\nhumanoid.JumpPower = 19\nhumanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)\nhumanoid:MoveTo(position)', pos.X, pos.Y, pos.Z)
       setclipboard(tostring(copy))
    else
@@ -225,7 +272,7 @@ Section:CreateButton("Скопировать Lerp", function()
    local char = Player.Character
    local hum = char and Player.Character:FindFirstChild("HumanoidRootPart")
    if char and hum then
-      pos = hum.position
+      pos = hum.Position
       local copy  = string.format("local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart\nlocal goal = CFrame.new(%f, %f, %f)\nfor i = 0, 1, 0.05 do\n   hrp.CFrame = hrp.CFrame:Lerp(goal, i)\n   task.wait()\nend", pos.X, pos.Y, pos.Z)
       setclipboard(tostring(copy))
    else
@@ -241,9 +288,24 @@ local Section = Window:NewSection("Инструменты")
 
 Section:CreateToggle("Скрыть игроков", function(state)
    if state then
-      getgenv().HideAll = true
+      getgenv().Wevorn_Hide_Players = true
    else
-      getgenv().HideAll = false
+      getgenv().Wevorn_Hide_Players = false
+   end
+end)
+
+Section:CreateToggle("Hold Duration 0", function(state)
+   if state then
+      if getgenv().Wevorn_Just_PP_Connect then
+         getgenv().Wevorn_Just_PP_Connect:Disconnect()
+      end
+      getgenv().Wevorn_Just_PP_Connect = ProximityPromptService.PromptButtonHoldBegan:Connect(function(Prompt)
+         fireproximityprompt(Prompt)
+      end)
+   else
+      if getgenv().Wevorn_Just_PP_Connect then
+         getgenv().Wevorn_Just_PP_Connect:Disconnect()
+      end
    end
 end)
 
@@ -251,14 +313,6 @@ Section:CreateButton("FireProximityPrompt", function()
    for _, v in ipairs(workspace:GetDescendants()) do
       if v:IsA("ProximityPrompt") then
          fireproximityprompt(v)
-      end
-   end
-end)
-
-Section:CreateButton("HoldDuration 0", function()
-   for _, v in next, workspace:GetDescendants() do
-      if v:IsA("ProximityPrompt") then
-         v.HoldDuration = 0
       end
    end
 end)
@@ -373,7 +427,7 @@ Section:CreateButton("Проверить сигналы", function()
       pcall(function()
          StarterGui:SetCore("SendNotification", {
             Title = "Error",
-            Text = "Your executor doesn't support getconnections",
+            Text = "Инжектор не поддерживает getconnections",
             Duration = 5
          })
       end)
@@ -382,8 +436,8 @@ end)
 
 local Section = Window:NewSection("Сигналы покупки")
 
-Section:CreateToggle("Сигнал true", function(state7)
-   getgenv().SignalTrue7 = state7
+Section:CreateToggle("Успешный сигнал", function(state7)
+   getgenv().Wevorn_SignalTrue = state7
 end)
 
 getgenv().hi2 = {toggle = false}
@@ -391,19 +445,19 @@ Section:CreateToggle("Спам сигналами", function(state)
    hi2.toggle = state
    task.spawn(function()
       while hi2.toggle do
-         task.wait(getgenv().SignalDelay)
+         task.wait(getgenv().Wevorn_Signal_Delay)
          if Id then
             pcall(function()
-               local signal = getgenv().SignalTrue7
-               local productInfo = cache[Id]
-               if productInfo then
-                  if productInfo.type == "GamePass" then
+               local signal = getgenv().Wevorn_SignalTrue
+               local ProductInfo = Cache[Id]
+               if ProductInfo then
+                  if ProductInfo.type == "GamePass" then
                      MarketplaceService:SignalPromptGamePassPurchaseFinished(Player, Id, signal)
-                  elseif productInfo.type == "Product" then
+                  elseif ProductInfo.type == "Product" then
                      MarketplaceService:SignalPromptProductPurchaseFinished(Player.UserId, Id, signal)
-                  elseif productInfo.type == "Bundle" then
+                  elseif ProductInfo.type == "Bundle" then
                      MarketplaceService:SignalPromptBundlePurchaseFinished(Player, Id, signal)
-                   elseif productInfo.type == "Asset" then
+                   elseif ProductInfo.type == "Asset" then
                       MarketplaceService:SignalPromptPurchaseFinished(Player, Id, signal)
                    end
                 end
@@ -413,32 +467,33 @@ Section:CreateToggle("Спам сигналами", function(state)
    end)
 end)
 
-Section:CreateTextbox("Введите id", function(id)
-   Id = (id)
-   if not Id then return end
-   local productInfo = cache[Id]
-   if not productInfo then
-      local successPass, passInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.GamePass)
-      if successPass then
-         productInfo = {type = "GamePass", info = passInfo}
+Section:CreateTextbox("Введите id", function(Id)
+   if not Id or Id == "" then 
+      return
+   end
+   local ProductInfo = Cache[Id]
+   if not ProductInfo then
+      local SuccessGamePass, GamePassInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.GamePass)
+      if SuccessGamePass then
+         ProductInfo = {type = "GamePass", info = GamePassInfo}
       else
-         local successDev, devInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Product)
-         if successDev then
-            productInfo = {type = "Product", info = devInfo}
+         local SuccessDevProduct, DevProductInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Product)
+         if SuccessDevProduct then
+            ProductInfo = {type = "Product", info = DevProductInfo}
          else
-            local successBundle, bundleInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Bundle)
-            if successBundle then
-               productInfo = {type = "Bundle", info = bundleInfo}
+            local SuccessBundle, BundleInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Bundle)
+            if SuccessBundle then
+               ProductInfo = {type = "Bundle", info = BundleInfo}
             else
-               local successUGC, ugcInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Asset)
-               if successUGC then
-                  productInfo = {type = "Asset", info = ugcInfo}
+               local SuccessAsset, AssetInfo = pcall(MarketplaceService.GetProductInfo, MarketplaceService, Id, Enum.InfoType.Asset)
+               if SuccessAsset then
+                  ProductInfo = {type = "Asset", info = AssetInfo}
                end
             end
          end
       end
-      if productInfo then
-          cache[Id] = productInfo
+      if ProductInfo then
+         Cache[Id] = ProductInfo
       else
          StarterGui:SetCore("SendNotification", {
             Title = "Ошибка!",
@@ -448,29 +503,29 @@ Section:CreateTextbox("Введите id", function(id)
           })
           return
        end
-       getgenv().productInfo = productInfo
+       getgenv().ProductInfo = ProductInfo
    end
 end)
 
-Section:CreateTextbox("Интервал сигналов", function(time)
-   getgenv().SignalDelay = tonumber((time)) or 0
+Section:CreateTextbox("Интервал сигналов", function(Time)
+   getgenv().Wevorn_Signal_Delay = tonumber(Time) or 0
 end)
 
 Section:CreateButton("Использовать сигнал", function()
     pcall(function()
-        local signal = getgenv().SignalTrue7
-        local idUsed = tonumber(Id)
-        if not idUsed then return end
-        local info = cache[idUsed] or getgenv().productInfo
-        if not info or not info.type then return end
-        if info.type == "GamePass" then
-            MarketplaceService:SignalPromptGamePassPurchaseFinished(Player, idUsed, signal)
-        elseif info.type == "Product" then
-            MarketplaceService:SignalPromptProductPurchaseFinished(Player.UserId, idUsed, signal)
-        elseif info.type == "Bundle" then
-            MarketplaceService:SignalPromptBundlePurchaseFinished(Player, idUsed, signal)
-        elseif info.type == "Asset" then
-            MarketplaceService:SignalPromptPurchaseFinished(Player, idUsed, signal)
+        local Signal = getgenv().Wevorn_SignalTrue
+        local IdUsed = tonumber(Id)
+        if not sus then return end
+        local Info = Cache[IdUsed] or getgenv().ProductInfo
+        if not Info or not Info.type then return end
+        if Info.type == "GamePass" then
+            MarketplaceService:SignalPromptGamePassPurchaseFinished(Player, IdUsed, Signal)
+        elseif Info.type == "Product" then
+            MarketplaceService:SignalPromptProductPurchaseFinished(Player.UserId, IdUsed, Signal)
+        elseif Info.type == "Bundle" then
+            MarketplaceService:SignalPromptBundlePurchaseFinished(Player, IdUsed, Signal)
+        elseif Info.type == "Asset" then
+            MarketplaceService:SignalPromptPurchaseFinished(Player, IdUsed, Signal)
         end
     end)
 end)
