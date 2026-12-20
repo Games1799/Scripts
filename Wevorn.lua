@@ -369,7 +369,7 @@ end)
 
 local discord 
 if not getgenv().Wevorn_LibCache then
-   discord = loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/DiscordLubary.lua"))()
+   discord = loadstring(game:HttpGet("https://raw.githubusercontent.com/Games1799/Scripts/refs/heads/main/Libary/Discord.lua"))()
    getgenv().Wevorn_LibCache = discord 
 else
    discord = getgenv().Wevorn_LibCache
